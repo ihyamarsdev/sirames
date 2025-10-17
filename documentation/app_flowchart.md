@@ -1,14 +1,12 @@
 flowchart TD
-  Start[Landing Page]
-  SignUpPage[Sign Up Page]
-  SignInPage[Sign In Page]
-  AuthAPI[Authentication API Endpoint]
-  DashboardPage[Dashboard Page]
-  Start -->|Select Sign Up| SignUpPage
-  Start -->|Select Sign In| SignInPage
-  SignUpPage -->|Submit Credentials| AuthAPI
-  SignInPage -->|Submit Credentials| AuthAPI
-  AuthAPI -->|Success| DashboardPage
-  AuthAPI -->|Error| SignUpPage
-  AuthAPI -->|Error| SignInPage
-  DashboardPage -->|Click Logout| Start
+    Start[User visits site] --> SignIn[Sign In Page]
+    Start --> SignUp[Sign Up Page]
+    SignIn --> AuthRequest[API Auth Route]
+    SignUp --> AuthRequest
+    AuthRequest --> DB[Database PostgreSQL Drizzle ORM]
+    DB --> AuthRequest
+    AuthRequest --> AuthDecision{Auth success}
+    AuthDecision -->|yes| Dashboard[Dashboard Page]
+    AuthDecision -->|no| Error[Show Authentication Error]
+    Dashboard --> DataFetch[Fetch Data from Data JSON]
+    Dashboard --> ThemeToggle[Theme Toggle Component]

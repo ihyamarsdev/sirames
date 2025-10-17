@@ -11,3 +11,15 @@ export const {
     useSession,
     getSession,
 } = authClient;
+
+// Type definitions for our extended user model
+declare module "better-auth/types" {
+    interface User {
+        role?: string;
+        isActive?: boolean;
+    }
+    
+    interface Session {
+        user: User;
+    }
+}
